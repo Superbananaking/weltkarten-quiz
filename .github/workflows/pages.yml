@@ -1,8 +1,8 @@
 name: Auf GitHub Pages veröffentlichen
 
+# Nur von Hand starten: GitHub Pages ist für dieses Repo noch nicht eingeschaltet.
+# Sobald Pages auf "GitHub Actions" steht, kann man hier wieder "push" eintragen.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -4,7 +4,17 @@ Geografie-Quiz für das Handy, auf Deutsch und Englisch: Länder auf der Karte f
 
 **App öffnen:** https://superbananaking.github.io/weltkarten-quiz/
 
-## Aufs Handy installieren
+## Android-App (offline)
+
+Die App enthält alle Karten, Flaggen und Daten und läuft ohne Internet.
+
+1. Auf dem Handy herunterladen: **https://github.com/Superbananaking/weltkarten-quiz/releases/latest/download/weltquiz.apk**
+2. Die Datei öffnen. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf: erlauben.
+3. Updates: dieselbe Datei neu herunterladen und öffnen. Sie ersetzt die alte Version, Rekorde bleiben erhalten.
+
+Die APK baut GitHub Actions bei jeder Änderung automatisch (`.github/workflows/android.yml`, Projekt in `android/`). Der Signierschlüssel liegt mit im Repo, damit jede neue APK die alte ersetzen kann. Installiere deshalb nur APKs aus den Releases dieses Repos.
+
+## Als Web-App aufs Handy (sobald GitHub Pages läuft)
 
 - **iPhone (Safari):** Seite öffnen → Teilen → „Zum Home-Bildschirm“.
 - **Android (Chrome):** Seite öffnen → Menü (⋮) → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.

@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Jede Build-Nummer von GitHub Actions wird zur Versionsnummer, damit sich neue APKs über die alte installieren lassen.
+def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'io.github.superbananaking.weltquiz'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.superbananaking.weltquiz'
+        minSdk 24
+        targetSdk 34
+        versionCode run
+        versionName "1.${run}"
+    }
+
+    // Fester Schlüssel im Repo: so ersetzt jede neue APK die alte, und Bestwerte bleiben erhalten.
+    signingConfigs {
+        release {
+            storeFile file('weltquiz.keystore')
+            storePassword 'weltquiz'
+            keyAlias 'weltquiz'
+            keyPassword 'weltquiz'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

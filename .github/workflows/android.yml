@@ -1,0 +1,53 @@
+name: Android-App bauen
+
+# Baut bei jeder Änderung an der App eine neue APK und legt sie als Release ab.
+# Download der neuesten Version: https://github.com/Superbananaking/weltkarten-quiz/releases/latest/download/weltquiz.apk
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - world.json
+      - flags.json
+      - fonts/**
+      - android/**
+      - .github/workflows/android.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Web-App in die App kopieren
+        run: python3 android/make_assets.py
+
+      - name: APK bauen
+        run: gradle -p android assembleRelease --no-daemon --stacktrace
+
+      - name: Als Release ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk weltquiz.apk
+          gh release create "app-${{ github.run_number }}" weltquiz.apk \
+            --title "Weltquiz 1.${{ github.run_number }}" \
+            --notes "Android-App, läuft ohne Internet. Installieren: weltquiz.apk auf dem Handy herunterladen und öffnen." \
+            --latest
