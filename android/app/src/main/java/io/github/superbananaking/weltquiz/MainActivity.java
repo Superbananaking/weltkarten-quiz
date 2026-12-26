@@ -1,9 +1,11 @@
 package io.github.superbananaking.weltquiz;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -40,8 +42,31 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // Das Quiz meldet sein Tagesziel und die gespielten Runden an das Widget
+        web.addJavascriptInterface(new Bridge(getApplicationContext()), "WQ");
         setContentView(web);
         web.loadUrl(START + quizOf(getIntent()));
+    }
+
+    /** Aufrufbar aus der Seite als window.WQ.sync(json). */
+    static final class Bridge {
+        private final Context context;
+
+        Bridge(Context context) {
+            this.context = context;
+        }
+
+        @JavascriptInterface
+        public void sync(String json) {
+            GoalWidget.save(context, json);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Neuer Tag seit dem letzten Öffnen: Widget gleich auf 0 stellen
+        GoalWidget.updateAll(this);
     }
 
     /** Aus einem Widget-Link wie .../weltkarten-quiz/#q-find-as den Teil "#q-find-as" holen. */

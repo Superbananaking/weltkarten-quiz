@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Weltquiz Tagesziel</string>
+    <string name="widget_desc">Dreimal am Tag dein Quiz. Antippen öffnet es.</string>
+    <string name="w_goal">Tagesziel</string>
+    <string name="w_prev_mode">Länder finden</string>
+    <string name="w_prev_reg">Asien</string>
+    <string name="w_prev_status">Noch 2 Runden heute</string>
+</resources>

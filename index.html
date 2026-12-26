@@ -88,6 +88,16 @@ h1{font-size:clamp(28px,7vw,44px);line-height:1.05;font-weight:800;margin:0;lett
 .ex svg{width:26px;height:26px;fill:currentColor;flex:none}
 .ex b{display:block}.ex span{font-size:13.5px;opacity:.8}
 .foot{font-size:13px;color:var(--mute);margin-top:22px}
+.goal{background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:12px;margin-top:14px}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gh b{font-weight:800}.gh span{flex:1;color:var(--mute);font-size:14px}
+.gt{display:flex;gap:4px;flex:none}.gt i{width:18px;height:18px;border-radius:5px;background:var(--rule)}.gt i.on{background:var(--ink)}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.gr #gM{grid-column:1/-1}
+.gr select{min-width:0;min-height:44px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:10px;padding:0 8px;font:inherit;font-weight:600}
+
+.res .gl{margin:10px 0 0;font-size:14px;color:var(--mute)}
+#okb{min-width:104px}.res .gl b{color:var(--ink)}
 </style>
 <header class="top">
 <h1 data-t="title">Weltkarten-Quiz</h1>
@@ -98,6 +108,7 @@ h1{font-size:clamp(28px,7vw,44px);line-height:1.05;font-weight:800;margin:0;lett
 <div class="load" id="load">Lade Karte …</div></div>
 <nav class="chips" id="regions" aria-label="Region"></nav>
 <div class="wrap">
+<div class="goal" id="goal"></div>
 <div class="opts"><span data-t="questions">Fragen pro Runde</span><div class="seg" id="count" role="group"><button data-n="10">10</button><button data-n="20">20</button><button data-n="all" data-t="allQ">Alle</button></div></div>
 <div class="opts"><span data-t="viewL">Darstellung</span><div class="seg" id="view" role="group"><button data-v="map" data-t="vMap">Karte</button><button data-v="globe" data-t="vGlobe">Globus</button></div></div>
 <div class="opts"><span data-t="confL">Antippen bestätigen</span><div class="seg" id="conf" role="group"><button data-c="1" data-t="on">An</button><button data-c="0" data-t="off">Aus</button></div></div>
@@ -232,7 +243,7 @@ m_find:['Länder finden','Gesuchtes Land auf der Karte antippen'],m_which:['Län
 m_cap:['Hauptstadt wählen','Land gegeben, vier Hauptstädte'],m_capT:['Hauptstadt eintippen','Land gegeben, Hauptstadt eintippen'],m_capR:['Land zur Hauptstadt','Hauptstadt gegeben, vier Länder'],m_capTap:['Hauptstädte auf der Karte','Land zur Hauptstadt antippen'],
 m_flag:['Flaggen erkennen','Flagge gegeben, vier Länder'],m_flagT:['Flaggen eintippen','Flagge gegeben, Land eintippen'],m_flagPick:['Flagge wählen','Land gegeben, vier Flaggen'],m_flagTap:['Flaggen auf der Karte','Land zur Flagge antippen'],m_explore:['Karte erkunden',''],
 tapOn:'Tippe auf',whichHi:'Welches Land ist markiert?',capOf:'Hauptstadt von',capIs:'Zu welchem Land gehört die Hauptstadt',tapCap:'Tippe auf das Land mit der Hauptstadt',whichFlag:'Welches Land hat diese Flagge?',flagOf:'Welche Flagge gehört zu',tapFlag:'Tippe auf das Land mit dieser Flagge',
-right:'Richtig!',late:'Gefunden – im {0}. Versuch',wrong:'Leider falsch',solution:'Lösung',capital:'Hauptstadt',spell:'Korrekte Schreibweise: {0}',next:'Weiter',skip:'Weiß nicht',check:'OK',tries:'Versuche',typeName:'Land eintippen …',typeCap:'Hauptstadt eintippen …',again1:'Nicht richtig – noch {0} Versuch(e)',
+right:'Richtig!',late:'Gefunden – im {0}. Versuch',wrong:'Leider falsch',solution:'Lösung',capital:'Hauptstadt',spell:'Korrekte Schreibweise: {0}',next:'Weiter',goal:'Tagesziel',goalN:'heute {0} von 3',goalDone:'heute geschafft',go:'Los',setGoal:'Als Tagesziel festlegen',skip:'Weiß nicht',check:'OK',tries:'Versuche',typeName:'Land eintippen …',typeCap:'Hauptstadt eintippen …',again1:'Nicht richtig – noch {0} Versuch(e)',
 giveUp:'Aufgeben',found:'gefunden',
 again:'Nochmal',practice:'Fehler üben ({0})',menu:'Menü',newBest:'Neuer Bestwert',bestW:'Bestwert {0} %',toLearn:'Zum Wiederholen',perfect:'Alles richtig – stark.',missingL:'Nicht genannt',time:'Zeit',
 tapAny:'Tippe auf ein Land, um Name, Hauptstadt und Flagge zu sehen.',notInQuiz:'(nicht in dieser Region)',other:'Englisch',
@@ -244,15 +255,22 @@ m_find:['Find countries','Tap the named country on the map'],m_which:['Name the 
 m_cap:['Pick the capital','Country given, four capitals'],m_capT:['Type the capital','Country given, type its capital'],m_capR:['Capital to country','Capital given, four countries'],m_capTap:['Capitals on the map','Tap the country of the capital'],
 m_flag:['Name the flag','Flag given, four countries'],m_flagT:['Type the flag','Flag given, type the country'],m_flagPick:['Pick the flag','Country given, four flags'],m_flagTap:['Flags on the map','Tap the country of the flag'],m_explore:['Explore the map',''],
 tapOn:'Tap on',whichHi:'Which country is highlighted?',capOf:'Capital of',capIs:'Which country has the capital',tapCap:'Tap the country whose capital is',whichFlag:'Which country has this flag?',flagOf:'Which flag belongs to',tapFlag:'Tap the country with this flag',
-right:'Correct!',late:'Found – on try {0}',wrong:'Not quite',solution:'Answer',capital:'Capital',spell:'Correct spelling: {0}',next:'Next',skip:'Don’t know',check:'OK',tries:'Tries',typeName:'Type a country …',typeCap:'Type a capital …',again1:'Not right – {0} more try/tries',
+right:'Correct!',late:'Found – on try {0}',wrong:'Not quite',solution:'Answer',capital:'Capital',spell:'Correct spelling: {0}',next:'Next',goal:'Daily goal',goalN:'{0} of 3 today',goalDone:'done for today',go:'Go',setGoal:'Make this my daily goal',skip:'Don’t know',check:'OK',tries:'Tries',typeName:'Type a country …',typeCap:'Type a capital …',again1:'Not right – {0} more try/tries',
 giveUp:'Give up',found:'found',
 again:'Play again',practice:'Practise mistakes ({0})',menu:'Menu',newBest:'New best',bestW:'Best {0} %',toLearn:'To review',perfect:'All correct – well done.',missingL:'Not named',time:'Time',
 tapAny:'Tap a country to see its name, capital and flag.',notInQuiz:'(not in this region)',other:'German',
 viewL:'Display',vMap:'Map',vGlobe:'Globe',confL:'Confirm taps',on:'On',off:'Off',board:'My records',boardSub:'High score and best time per quiz',bQuiz:'Quiz',bHigh:'High score',bTime:'Best time',bNote:'High score: best share of correct answers (on a tie the faster round counts). Best time: fastest round with 100 %. Counts rounds with this number of questions in this region; “Practise mistakes” does not count.',bRuns:'{0} rounds',bRun1:'1 round',bNone:'not played yet',bR1:'round played',bRn:'rounds played',bP1:'quiz perfect',bPn:'quizzes perfect',allAlways:'always all countries',confirm:'Confirm selection',pick:'Tap a country …',newTime:'New best time',newHigh:'New high score',bestT:'Best time {0}',highW:'High score {0} %'}
 };
-let P={lang:'de',reg:'world',n:10,best:{},view:'map',confirm:true,rec:{}};
+let P={lang:'de',reg:'world',n:10,best:{},view:'map',confirm:true,rec:{},goal:{m:'find',r:'as'},gd:{}};
 try{Object.assign(P,JSON.parse(localStorage.getItem('geoquiz.v1')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('geoquiz.v1',JSON.stringify(P))}catch(e){}};
+const save=()=>{try{localStorage.setItem('geoquiz.v1',JSON.stringify(P))}catch(e){}syncW()};
+/* ---------- Tagesziel: dreimal am Tag dasselbe Quiz. Die Android-App zeigt es im Widget (window.WQ) ---------- */
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function goalKey(){return P.goal.m+':'+P.goal.r}
+function todayN(){const D=P.gd&&P.gd[goalKey()];return D&&D[dayKey()]||0}
+function syncW(){try{if(!window.WQ||!WQ.sync||!P.goal)return;const D=(P.gd||{})[goalKey()]||{},cut=dayKey(new Date(Date.now()-120*864e5)),days={};
+ for(const [k,v] of Object.entries(D))if(k>=cut)days[k]=v;
+ WQ.sync(JSON.stringify({v:1,lang:P.lang,m:P.goal.m,r:P.goal.r,mode:t('m_'+P.goal.m)[0],reg:t(P.goal.r),days}))}catch(e){}}
 const t=(k,...a)=>{let s=TX[P.lang][k]??TX.de[k]??k;if(typeof s==='string')a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s};
 const nm=id=>P.lang==='de'?C[id].de:C[id].en;
 const nmO=id=>P.lang==='de'?C[id].en:C[id].de;
@@ -285,6 +303,8 @@ const lenOf=(m,r,n)=>m==='all'||n==='all'||+n>=pool(r).length?'all':String(n);
 const recKey=(m,r,len)=>m+':'+r+':'+len;
 const fmtT=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
 if(!P.rec||typeof P.rec!=='object')P.rec={};
+if(!P.gd||typeof P.gd!=='object')P.gd={};
+if(!P.goal||!P.goal.m||!RP[P.goal.r])P.goal={m:'find',r:'as'};
 if(P.best&&Object.keys(P.best).length){for(const [k,v] of Object.entries(P.best)){const [m,r]=k.split(':');if(!RP[r])continue;const key=recKey(m,r,m==='all'?'all':lenOf(m,r,10));if(!P.rec[key])P.rec[key]={s:v,n:1}}P.best={};save()}
 const MODES=[
  {id:'find',cat:'c',ic:'tap',pr:'name',ans:'tap'},{id:'which',cat:'c',ic:'choice',pr:'shape',ans:'cName'},{id:'whichT',cat:'c',ic:'type',pr:'shape',ans:'tName'},{id:'all',cat:'c',ic:'all',pr:'all',ans:'all'},
@@ -430,8 +450,17 @@ function renderHome(){
  $('#regName').textContent=t(P.reg);$('#regCount').textContent=t('nC',pool(P.reg).length)+(P.reg==='na'?' · '+t('naSub'):'');
  $('#cats').innerHTML=['c','k','f'].map(c=>'<div class="cat" data-c="'+c+'"><h2>'+esc(t('cat'+c))+'</h2>'+MODES.filter(m=>m.cat===c).map(m=>{const R=P.rec[recKey(m.id,P.reg,lenOf(m.id,P.reg,P.n))],b=R&&R.s!=null?R.s+' %'+(R.t!=null?' · '+fmtT(R.t):''):null;
   return '<button class="mode" data-m="'+m.id+'"><span class="ic"><svg viewBox="0 0 24 24">'+ICON[m.ic]+'</svg></span><span class="tx"><b>'+esc(t('m_'+m.id)[0])+'</b><span>'+esc(t('m_'+m.id)[1])+'</span></span>'+(b!=null?'<i>'+esc(b)+'</i>':'')+'</button>'}).join('')+'</div>').join('');
+ renderGoal();
  if(dataReady){hero.build(P.reg,P.view)}
 }
+function goalTxt(){const n=todayN();return n>=3?t('goalDone'):t('goalN',n)}
+function renderGoal(){const g=P.goal,n=todayN();
+ $('#goal').innerHTML='<div class="gh"><b>'+esc(t('goal'))+'</b><span>'+esc(goalTxt())+'</span><div class="gt" aria-hidden="true">'+[0,1,2].map(i=>'<i'+(i<n?' class="on"':'')+'></i>').join('')+'</div></div>'
+  +'<div class="gr"><select id="gM" aria-label="Quiz">'+MODES.map(m=>'<option value="'+m.id+'"'+(m.id===g.m?' selected':'')+'>'+esc(t('m_'+m.id)[0])+'</option>').join('')+'</select>'
+  +'<select id="gR" aria-label="Region">'+REGS.map(r=>'<option value="'+r+'"'+(r===g.r?' selected':'')+'>'+esc(t(r))+'</option>').join('')+'</select>'
+  +'<button class="pri" id="gGo" type="button">'+esc(t('go'))+'</button></div>'}
+$('#goal').addEventListener('change',()=>{P.goal={m:$('#gM').value,r:$('#gR').value};save();renderGoal()});
+$('#goal').addEventListener('click',e=>{if(!e.target.closest('#gGo'))return;P.reg=P.goal.r;save();renderHome();start(P.goal.m)});
 $('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.lang=b.dataset.l;save();renderHome()});
 $('#count').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.n=b.dataset.n==='all'?'all':+b.dataset.n;save();renderHome()});
 $('#regions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.reg=b.dataset.r;save();const sl=$('#regions').scrollLeft;renderHome();$('#regions').scrollLeft=sl});
@@ -472,11 +501,11 @@ async function open(M){
 function setupCtl(M){
  const c=$('#ctl');
  if(M.ans==='tName'||M.ans==='tCap'){
-  c.innerHTML='<form class="row" id="tf" autocomplete="off"><input id="ans" type="text" enterkeyhint="go" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="'+esc(t(M.ans==='tCap'?'typeCap':'typeName'))+'"><button class="pri" type="submit">'+esc(t('check'))+'</button></form><div class="sub"><span id="tr"></span><button class="ghost" id="skip" type="button">'+esc(t('skip'))+'</button></div>';
+  c.innerHTML='<form class="row" id="tf" autocomplete="off"><input id="ans" type="text" enterkeyhint="go" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="'+esc(t(M.ans==='tCap'?'typeCap':'typeName'))+'"><button class="pri" id="okb" type="submit">'+esc(t('check'))+'</button></form><div class="sub"><span id="tr"></span><button class="ghost" id="skip" type="button">'+esc(t('skip'))+'</button></div>';
   $('#tf').addEventListener('submit',e=>{e.preventDefault();if(Q.lock){next();return}typed()});
  }else if(M.ans==='tap'){
-  c.innerHTML=(P.confirm?'<button class="pri full" id="cfm" type="button" disabled>'+esc(t('pick'))+'</button>':'')+'<div class="sub"><span>'+esc(t('tries'))+'<span class="dots" id="dots"><i></i><i></i><i></i></span></span><button class="ghost" id="skip" type="button">'+esc(t('skip'))+'</button></div>';
-  const cf=$('#cfm');if(cf)cf.addEventListener('click',()=>{if(Q&&Q.sel&&!Q.lock)answerTap(Q.sel,Q.selPt)});
+  c.innerHTML='<button class="pri full" id="cfm" type="button" disabled'+(P.confirm?'':' style="visibility:hidden"')+'>'+esc(t('pick'))+'</button><div class="sub"><span>'+esc(t('tries'))+'<span class="dots" id="dots"><i></i><i></i><i></i></span></span><button class="ghost" id="skip" type="button">'+esc(t('skip'))+'</button></div>';
+  $('#cfm').addEventListener('click',()=>{if(!Q||Q.done)return;if(Q.lock){next();return}if(Q.sel)answerTap(Q.sel,Q.selPt)});
  }else c.innerHTML='<div class="ch" id="chs"></div>';
  const sk=$('#skip');if(sk)sk.addEventListener('click',()=>{if(!Q.lock)settle('bad')});
 }
@@ -502,7 +531,7 @@ function showQ(){
  if(mp)$('#prompt').innerHTML=promptHTML(M,id);else $('#big').innerHTML=bigHTML(M,id);
  $('#fb').innerHTML='';
  if(M.pr==='shape'||M.pr==='nameMap'){map.mark(id,'hi');map.zoomTo(id)}
- if(M.ans==='tName'||M.ans==='tCap'){const i=$('#ans');i.value='';i.classList.remove('shake');$('#tr').textContent='';if(!matchMedia('(pointer:coarse)').matches||Q.i>0)i.focus()}
+ if(M.ans==='tName'||M.ans==='tCap'){$('#okb').textContent=t('check');const i=$('#ans');i.value='';i.classList.remove('shake');$('#tr').textContent='';if(!matchMedia('(pointer:coarse)').matches||Q.i>0)i.focus()}
  else if(M.ans==='tap'){$('#dots').querySelectorAll('i').forEach(i=>i.className='')}
  else choices(M,id);
 }
@@ -529,7 +558,7 @@ map.onTap=(id,pt,out)=>{
  if(P.confirm&&Q.sel!==id){unselect();Q.sel=id;Q.selPt=pt;map.sel(id,true);const cf=$('#cfm');if(cf){cf.disabled=false;cf.textContent=t('confirm')}return}
  answerTap(id,pt)};
 /* Bestätigen: erster Tipp wählt (ohne Namen zu verraten), zweiter Tipp oder der Knopf wertet */
-function unselect(){if(Q&&Q.sel){map.sel(Q.sel,false);Q.sel=null}const cf=$('#cfm');if(cf){cf.disabled=true;cf.textContent=t('pick')}}
+function unselect(){if(Q&&Q.sel){map.sel(Q.sel,false);Q.sel=null}const cf=$('#cfm');if(cf){cf.disabled=true;cf.textContent=t('pick');cf.style.visibility=P.confirm?'':'hidden'}}
 function answerTap(id,pt){
  unselect();if(id===cur()){settle(Q.tries?'late':'ok');return}
  Q.tries++;map.flash(id);tip(nm(id),pt||{x:$('#stage').clientWidth/2,y:60});const d=$('#dots').children;for(let k=0;k<Q.tries&&k<3;k++)d[k].className='u';
@@ -538,18 +567,18 @@ let tipT=0;function tip(s,pt){let e=$('#tip');if(!e){e=document.createElement('d
  e.textContent=s;e.style.left=Math.max(70,Math.min(pt.x,$('#stage').clientWidth-70))+'px';e.style.top=Math.max(40,pt.y)+'px';e.hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>e.hidden=true,1400)}
 function infoLine(id){const n=note(id);return '<small>'+esc(t('capital'))+': '+esc(cap(id))+(n?' – '+esc(n):'')+'</small>'}
 function settle(r,fuzzy){
- const M=MODE[Q.m],id=cur();unselect();Q.lock=true;Q.res.push({id,r});
+ const M=MODE[Q.m],id=cur();unselect();Q.lock=true;Q.lockT=Date.now();Q.res.push({id,r});
  const mp=showsMap(M);map.mark(id,r==='bad'&&mp?'hi':r);
  if(r==='bad'&&M.ans==='tap'){Q.back={...map.v};map.zoomTo(id)}
+ const slot=M.ans==='tap'||M.ans==='tName'||M.ans==='tCap';
  let head=r==='ok'?t('right'):r==='late'?t('late',Q.tries+1):t('wrong');
  const extra=fuzzy?'<small>'+esc(t('spell',M.ans==='tCap'?cap(id):nm(id)))+'</small>':'';
- $('#fb').innerHTML='<div class="fb '+r+'"><img src="'+flag(id)+'" alt=""><div class="tx"><strong>'+esc(head)+'</strong><span>'+(r==='bad'?esc(t('solution'))+': ':'')+'<b>'+esc(nm(id))+'</b></span>'+infoLine(id)+extra+'</div><button class="pri" id="nx">'+esc(t('next'))+'</button></div>';
- $('#nx').addEventListener('click',next);
+ $('#fb').innerHTML='<div class="fb '+r+'"><img src="'+flag(id)+'" alt=""><div class="tx"><strong>'+esc(head)+'</strong><span>'+(r==='bad'?esc(t('solution'))+': ':'')+'<b>'+esc(nm(id))+'</b></span>'+infoLine(id)+extra+'</div>'+(slot?'':'<button class="pri" id="nx">'+esc(t('next'))+'</button>')+'</div>';
+ if(slot){const b=M.ans==='tap'?$('#cfm'):$('#okb');b.disabled=false;b.textContent=t('next');b.style.visibility=''}else $('#nx').addEventListener('click',next);
  if(M.ans==='tName'||M.ans==='tCap'){$('#tr').textContent='';if(r==='bad')$('#ans').value=M.ans==='tCap'?cap(id):nm(id)}
- if(r!=='bad')Q.auto=setTimeout(next,M.ans==='tap'?900:1100);
  const p=$('#panel');p.scrollTop=0;
 }
-function next(){if(!Q||!Q.lock)return;clearTimeout(Q.auto);if(Q.back){map.to(Q.back,true);Q.back=null}const last=Q.res[Q.res.length-1];if(last)map.mark(last.id,last.r);Q.i++;if(Q.i>=Q.ids.length)finish();else showQ()}
+function next(){if(!Q||!Q.lock||Q.done)return;clearTimeout(Q.auto);Q.paused=(Q.paused||0)+(Date.now()-(Q.lockT||Date.now()));if(Q.back){map.to(Q.back,true);Q.back=null}const last=Q.res[Q.res.length-1];if(last)map.mark(last.id,last.r);Q.i++;if(Q.i>=Q.ids.length)finish();else showQ()}
 
 /* ---------- Alle Länder nennen ---------- */
 function setupAll(){
@@ -575,12 +604,12 @@ function exploreShow(id){if(selX)map.mark(selX,null);selX=id;map.mark(id,'hi');c
 function finish(){
  clearInterval(timer);Q.done=true;Q.lock=true;const M=MODE[Q.m];
  const tot=Q.ids.length,ok=Q.res.filter(x=>x.r==='ok').length,pct=Math.round(100*ok/tot);
- const sec=(Date.now()-Q.t0)/1000|0,tm=fmtT(sec),key=recKey(Q.m,Q.r,lenOf(Q.m,Q.r,Q.ids.length));
+ const sec=(Date.now()-Q.t0-(Q.paused||0))/1000|0,tm=fmtT(sec),key=recKey(Q.m,Q.r,lenOf(Q.m,Q.r,Q.ids.length));
  let nh=false,nt=false;
  if(!Q.retry){const R=P.rec[key]||(P.rec[key]={n:0});R.n=(R.n||0)+1;
   if(R.s==null||pct>R.s||(pct===R.s&&sec<(R.st??1e9))){nh=R.s!=null&&pct>R.s;R.s=pct;R.st=sec}
   if(pct===100&&(R.t==null||sec<R.t)){nt=true;R.t=sec}
-  save()}
+  countGoal();save()}
  const RR=P.rec[key];
  const miss=Q.res.filter(x=>x.r!=='ok').map(x=>x.id),missR={};Q.res.forEach(x=>missR[x.id]=x.r);
  $('#pProg').textContent=ok+'/'+tot;$('#pFill').style.width='100%';
@@ -589,13 +618,21 @@ function finish(){
  const sorted=miss.slice().sort(sortName);
  $('#ctl').innerHTML='<div class="res"><div class="score"><b>'+ok+'</b><span>/ '+tot+' · '+pct+' %</span>'+(nt?'<em>'+esc(t('newTime'))+'</em>':nh?'<em>'+esc(t('newHigh'))+'</em>':'')+'</div>'
   +'<div class="sub" style="margin:0"><span>'+esc(t('time'))+' '+tm+(RR&&RR.s!=null?' · '+esc(t('highW',RR.s)):'')+(RR&&RR.t!=null?' · '+esc(t('bestT',fmtT(RR.t))):'')+'</span></div>'
+  +'<p class="gl" id="rGoal"></p>'
   +'<div class="rbtn"><button class="pri" id="rAgain">'+esc(t('again'))+'</button>'+(miss.length&&Q.m!=='all'?'<button class="sec" id="rPrac">'+esc(t('practice',miss.length))+'</button>':'')+'<button class="sec" id="rMenu">'+esc(t('menu'))+'</button></div>'
   +(miss.length?'<h3>'+esc(t(Q.m==='all'?'missingL':'toLearn'))+'</h3><ul class="miss">'+sorted.map(id=>'<li class="'+missR[id]+'"><img src="'+flag(id)+'" alt=""><div><b>'+esc(nm(id))+'</b><small>'+esc(cap(id))+'</small></div></li>').join('')+'</ul>':'<p>'+esc(t('perfect'))+'</p>')+'</div>';
+ goalLine();
  $('#rAgain').addEventListener('click',()=>start(Q.m));
  $('#rMenu').addEventListener('click',home);
  const rp=$('#rPrac');if(rp)rp.addEventListener('click',()=>start(Q.m,miss,true));
  $('#panel').scrollTop=0;
 }
+function countGoal(){if(!Q||Q.retry||Q.counted||Q.m!==P.goal.m||Q.r!==P.goal.r)return;Q.counted=true;
+ const D=P.gd[goalKey()]||(P.gd[goalKey()]={}),d=dayKey(),cut=dayKey(new Date(Date.now()-120*864e5));D[d]=(D[d]||0)+1;for(const k of Object.keys(D))if(k<cut)delete D[k]}
+function goalLine(){const e=$('#rGoal');if(!e)return;
+ if(Q.m===P.goal.m&&Q.r===P.goal.r){e.innerHTML='<b>'+esc(t('goal'))+'</b> · '+esc(goalTxt());return}
+ e.innerHTML='<button class="sec" id="rSet" type="button">'+esc(t('setGoal'))+'</button>';
+ $('#rSet').addEventListener('click',()=>{P.goal={m:Q.m,r:Q.r};countGoal();save();goalLine()})}
 function home(){clearInterval(timer);if(Q)clearTimeout(Q.auto);unselect();Q=null;selX=null;S('home');renderHome()}
 
 /* ---------- Meine Rekorde ---------- */
@@ -633,7 +670,7 @@ const vv=window.visualViewport;const fixH=()=>{if(vv){document.documentElement.s
 if(vv){vv.addEventListener('resize',fixH);fixH()}
 
 /* ---------- Start ---------- */
-const boot=data=>{if(data&&data.P)Object.assign(P,data.P);renderHome()};
+const boot=data=>{if(data&&data.P)Object.assign(P,data.P);renderHome();syncW()};
 window.claude?.hot?.snapshot?.(()=>({P}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }

@@ -21,7 +21,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Links vom Widget ("Quiz öffnen") können direkt die App öffnen -->
+            <!-- Links aus dem Claude-Widget können die App öffnen, wenn das in den App-Einstellungen erlaubt ist -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -32,5 +32,20 @@
                     android:pathPrefix="/weltkarten-quiz" />
             </intent-filter>
         </activity>
+
+        <!-- Widget "Tagesziel": öffnet die App direkt im gewählten Quiz -->
+        <receiver
+            android:name=".GoalWidget"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
     </application>
 </manifest>

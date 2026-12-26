@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Weltquiz daily goal</string>
+    <string name="widget_desc">Your quiz three times a day. Tap to play.</string>
+    <string name="w_goal">Daily goal</string>
+    <string name="w_prev_mode">Find countries</string>
+    <string name="w_prev_reg">Asia</string>
+    <string name="w_prev_status">2 rounds to go today</string>
+</resources>

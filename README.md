@@ -12,6 +12,10 @@ Die App enthält alle Karten, Flaggen und Daten und läuft ohne Internet.
 2. Die Datei öffnen. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf: erlauben.
 3. Updates: dieselbe Datei neu herunterladen und öffnen. Sie ersetzt die alte Version, Rekorde bleiben erhalten.
 
+### Widget „Tagesziel“
+
+Die App bringt ein eigenes Widget mit: lange auf den Startbildschirm drücken → Widgets → Weltquiz → „Weltquiz Tagesziel“. Es zeigt das gewählte Quiz und drei Kacheln für heute. Jede fertig gespielte Runde dieses Quiz füllt eine Kachel, um Mitternacht beginnt der neue Tag bei 0. Antippen öffnet die App direkt in diesem Quiz. Welches Quiz das Tagesziel ist, stellst du auf der Startseite der App ein (Karte „Tagesziel“) oder nach einer Runde mit „Als Tagesziel festlegen“.
+
 Die APK baut GitHub Actions bei jeder Änderung automatisch (`.github/workflows/android.yml`, Projekt in `android/`). Der Signierschlüssel liegt mit im Repo, damit jede neue APK die alte ersetzen kann. Installiere deshalb nur APKs aus den Releases dieses Repos.
 
 ## Als Web-App aufs Handy (sobald GitHub Pages läuft)
